@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MayerMoover - Video Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .label-with-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"]:checked + span {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            background: white;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s;
+            line-height: 1.6;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .product-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn-remove {
+            background: #f56565;
+            color: white;
+            padding: 12px 20px;
+        }
+
+        .btn-remove:hover {
+            background: #e53e3e;
+        }
+
+        .btn-link {
+            background: none;
+            color: #667eea;
+            text-decoration: underline;
+            padding: 5px 10px;
+            font-size: 0.95em;
+        }
+
+        .btn-link:hover {
+            color: #5568d3;
+        }
+
+        .products-list {
+            margin-top: 15px;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f7fafc;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .product-item span {
+            flex: 1;
+            color: #333;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .generate-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .status.success {
+            background: #c6f6d5;
+            border: 2px solid #48bb78;
+            color: #22543d;
+            display: block;
+        }
+
+        .status.error {
+            background: #fed7d7;
+            border: 2px solid #f56565;
+            color: #742a2a;
+            display: block;
+        }
+
+        .status.loading {
+            background: #bee3f8;
+            border: 2px solid #4299e1;
+            color: #2c5282;
+            display: block;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .video-preview {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .video-preview video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .download-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 15px 30px;
+            background: #48bb78;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .download-link:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .script-tools {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .script-tools select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .char-counter {
+            text-align: right;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .helper-text {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .template-info {
+            background: #f7fafc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .template-info.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 MayerMoover Video Generator</h1>
+        <p class="subtitle">Crea video professionali per social media e YouTube con AI</p>
+
+        <form id="videoForm">
+            <!-- Gender Selection -->
+            <div class="form-group">
+                <label>Scegli il presentatore:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="gender" value="male" checked>
+                        <span>👨 Uomo</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="gender" value="female">
+                        <span>👩 Donna</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Products Input -->
+            <div class="form-group">
+                <label>Prodotti da mostrare nel video:</label>
+                <div class="product-input-group">
+                    <input
+                        type="text"
+                        id="productInput"
+                        placeholder="Es: carrello elevatore, transpallet, piattaforma..."
+                    >
+                    <button type="button" class="btn btn-primary" onclick="addProduct()">
+                        ➕ Aggiungi
+                    </button>
+                </div>
+                <div class="products-list" id="productsList"></div>
+                <div class="helper-text">💡 Aggiungi prima i prodotti, poi genera o scrivi il copione</div>
+            </div>
+
+            <!-- Script Generator -->
+            <div class="form-group">
+                <div class="label-with-action">
+                    <label for="script">Copione / Narrativa del Video:</label>
+                    <button type="button" class="btn-link" onclick="toggleScriptGenerator()">
+                        ✨ Genera Automaticamente
+                    </button>
+                </div>
+
+                <!-- Script Generator Tools -->
+                <div id="scriptGenerator" style="display:none;">
+                    <div class="script-tools">
+                        <select id="templateSelect" onchange="showTemplateInfo()">
+                            <option value="">Caricamento template...</option>
+                        </select>
+                        <button type="button" class="btn btn-success" onclick="generateScript()">
+                            🤖 Genera Copione
+                        </button>
+                    </div>
+                    <div id="templateInfo" class="template-info"></div>
+                </div>
+
+                <textarea
+                    id="script"
+                    name="script"
+                    placeholder="Scrivi qui il copione del video...
+
+Esempio:
+Benvenuti in MayerMoover! Oggi vi presentiamo i nostri carrelli elevatori di ultima generazione. Potenza, efficienza e sicurezza per la vostra azienda. Contattaci per maggiori informazioni!"
+                    required
+                    oninput="updateCharCounter()"
+                ></textarea>
+                <div class="char-counter" id="charCounter">0 caratteri (~0 secondi di video)</div>
+            </div>
+
+            <!-- Generate Button -->
+            <button type="submit" class="generate-btn" id="generateBtn">
+                🎬 Genera Video
+            </button>
+        </form>
+
+        <!-- Status Messages -->
+        <div class="status" id="status"></div>
+
+        <!-- Video Preview -->
+        <div class="video-preview" id="videoPreview">
+            <h2>📹 Video Generato:</h2>
+            <video controls id="videoPlayer"></video>
+            <br>
+            <a href="#" class="download-link" id="downloadLink">⬇️ Scarica Video</a>
+        </div>
+    </div>
+
+    <script>
+        let products = [];
+        let templates = {};
+        let scriptGeneratorVisible = false;
+
+        // Load templates on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/get-templates');
+                const data = await response.json();
+                if (data.success) {
+                    templates = data.templates;
+                    populateTemplateSelect();
+                }
+            } catch (error) {
+                console.error('Error loading templates:', error);
+            }
+        });
+
+        function populateTemplateSelect() {
+            const select = document.getElementById('templateSelect');
+            select.innerHTML = '<option value="">-- Scegli un template --</option>';
+
+            for (const [key, name] of Object.entries(templates)) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = name;
+                select.appendChild(option);
+            }
+        }
+
+        function toggleScriptGenerator() {
+            scriptGeneratorVisible = !scriptGeneratorVisible;
+            const generator = document.getElementById('scriptGenerator');
+            generator.style.display = scriptGeneratorVisible ? 'block' : 'none';
+        }
+
+        function showTemplateInfo() {
+            const select = document.getElementById('templateSelect');
+            const info = document.getElementById('templateInfo');
+            const template = select.value;
+
+            if (!template) {
+                info.classList.remove('active');
+                return;
+            }
+
+            const descriptions = {
+                'promozionale': '📢 Video promozionale generico per presentare l\'azienda e i prodotti',
+                'presentazione_prodotto': '🎯 Focus su un singolo prodotto con dettagli tecnici',
+                'catalogo': '📚 Presentazione di più prodotti dal catalogo',
+                'offerta': '🔥 Video per offerte speciali e promozioni con senso di urgenza',
+                'testimonianza': '⭐ Stile testimonianza con focus sui benefici per i clienti',
+                'tecnico': '🔧 Approfondimento tecnico con specifiche dettagliate'
+            };
+
+            info.textContent = descriptions[template] || '';
+            info.classList.add('active');
+        }
+
+        async function generateScript() {
+            if (products.length === 0) {
+                alert('⚠️ Aggiungi almeno un prodotto prima di generare il copione!');
+                return;
+            }
+
+            const template = document.getElementById('templateSelect').value;
+            if (!template) {
+                alert('⚠️ Seleziona un template!');
+                return;
+            }
+
+            showStatus('Generazione copione in corso...', 'loading');
+
+            try {
+                const response = await fetch('/generate-script', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        products: products,
+                        template: template
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    document.getElementById('script').value = data.script;
+                    updateCharCounter();
+                    showStatus('✅ Copione generato! Puoi modificarlo a piacimento.', 'success');
+                    setTimeout(hideStatus, 3000);
+                } else {
+                    showStatus(`❌ Errore: ${data.error || 'Errore sconosciuto'}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Errore di rete: ${error.message}`, 'error');
+            }
+        }
+
+        function updateCharCounter() {
+            const script = document.getElementById('script').value;
+            const chars = script.length;
+            const seconds = Math.round(chars / 2.5); // ~150 parole/min, ~2.5 char/parola, 60 sec
+
+            document.getElementById('charCounter').textContent =
+                `${chars} caratteri (~${seconds} secondi di video)`;
+        }
+
+        function addProduct() {
+            const input = document.getElementById('productInput');
+            const productName = input.value.trim();
+
+            if (productName) {
+                products.push(productName);
+                updateProductsList();
+                input.value = '';
+            }
+        }
+
+        function removeProduct(index) {
+            products.splice(index, 1);
+            updateProductsList();
+        }
+
+        function updateProductsList() {
+            const list = document.getElementById('productsList');
+            list.innerHTML = '';
+
+            products.forEach((product, index) => {
+                const item = document.createElement('div');
+                item.className = 'product-item';
+                item.innerHTML = `
+                    <span>📦 ${product}</span>
+                    <button type="button" class="btn btn-remove" onclick="removeProduct(${index})">
+                        Rimuovi
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.className = `status ${type}`;
+            status.innerHTML = type === 'loading'
+                ? `<div class="loader"></div>${message}`
+                : message;
+        }
+
+        function hideStatus() {
+            document.getElementById('status').style.display = 'none';
+        }
+
+        document.getElementById('videoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const script = document.getElementById('script').value;
+            const generateBtn = document.getElementById('generateBtn');
+
+            if (!script.trim()) {
+                alert('⚠️ Scrivi o genera un copione prima di creare il video!');
+                return;
+            }
+
+            // Disable button and show loading
+            generateBtn.disabled = true;
+            showStatus('🎬 Generazione video in corso... Questo potrebbe richiedere 2-5 minuti.', 'loading');
+
+            try {
+                const response = await fetch('/generate-video', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        gender: gender,
+                        script: script,
+                        products: products
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showStatus('✅ Video generato con successo!', 'success');
+
+                    // Show video preview
+                    const videoPreview = document.getElementById('videoPreview');
+                    const videoPlayer = document.getElementById('videoPlayer');
+                    const downloadLink = document.getElementById('downloadLink');
+
+                    const filename = data.video_path.split('/').pop();
+                    videoPlayer.src = `/download/${filename}`;
+                    downloadLink.href = `/download/${filename}`;
+
+                    videoPreview.style.display = 'block';
+
+                    // Scroll to video
+                    videoPreview.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showStatus(`❌ Errore: ${data.error || 'Errore sconosciuto'}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Errore di rete: ${error.message}`, 'error');
+            } finally {
+                generateBtn.disabled = false;
+            }
+        });
+
+        // Allow Enter key to add products
+        document.getElementById('productInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addProduct();
+            }
+        });
+    </script>
+</body>
+</html>
